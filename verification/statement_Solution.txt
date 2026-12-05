@@ -1,0 +1,195 @@
+@[reducible] def ZeckGame.State : Type :=
+@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+def ZeckGame.start : (n : Nat) → ZeckGame.State :=
+fun (n : Nat) =>
+  @Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n
+inductive ZeckGame.Combine : ZeckGame.State → ZeckGame.State → Prop
+number of parameters: 0
+constructors:
+ZeckGame.Combine.ones : ∀ (r : ZeckGame.State),
+  ZeckGame.Combine
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      r
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      r
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+ZeckGame.Combine.consec : ∀ (r : ZeckGame.State) (i : Nat)
+  (hi : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) i),
+  ZeckGame.Combine
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+        ZeckGame.State
+        (@instHAdd.{0} ZeckGame.State
+          (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+        r
+        (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      r
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+inductive ZeckGame.Split : ZeckGame.State → ZeckGame.State → Prop
+number of parameters: 0
+constructors:
+ZeckGame.Split.twos : ∀ (r : ZeckGame.State),
+  ZeckGame.Split
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      r
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+        ZeckGame.State
+        (@instHAdd.{0} ZeckGame.State
+          (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+        r
+        (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+ZeckGame.Split.general : ∀ (r : ZeckGame.State) (i : Nat)
+  (hi : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) i),
+  ZeckGame.Split
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      r
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+      ZeckGame.State
+      (@instHAdd.{0} ZeckGame.State
+        (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+      (@HAdd.hAdd.{0, 0, 0} ZeckGame.State (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+        ZeckGame.State
+        (@instHAdd.{0} ZeckGame.State
+          (@Finsupp.instAdd.{0, 0} Nat Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+        r
+        (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@Finsupp.single.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) i
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+def ZeckGame.Move : (s t : ZeckGame.State) → Prop :=
+fun (s t : ZeckGame.State) => Or (ZeckGame.Combine s t) (ZeckGame.Split s t)
+def ZeckGame.Terminal : (s : ZeckGame.State) → Prop :=
+fun (s : ZeckGame.State) => ∀ (t : ZeckGame.State), Not (ZeckGame.Move s t)
+def ZeckGame.zeckState : (n : Nat) → ZeckGame.State :=
+fun (n : Nat) =>
+  @Finsupp.onFinset.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)
+    (@Finset.image.{0, 0} Nat Nat instDecidableEqNat
+      (fun (x : Nat) =>
+        @HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) x
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@List.toFinset.{0} Nat instDecidableEqNat (Nat.zeckendorf n)))
+    (fun (j : Nat) =>
+      @ite.{1} Nat
+        (@Membership.mem.{0, 0} Nat (List.{0} Nat) (@List.instMembership.{0} Nat) (Nat.zeckendorf n)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@List.instDecidableMemOfLawfulBEq.{0} Nat (@instBEqOfDecidableEq.{0} Nat instDecidableEqNat) Nat.instLawfulBEq
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (Nat.zeckendorf n))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (ZeckGame.zeckState._proof_1 n)
+inductive ZeckGame.Play : Nat → Nat → ZeckGame.State → ZeckGame.State → Prop
+number of parameters: 0
+constructors:
+ZeckGame.Play.nil : ∀ (s : ZeckGame.State),
+  ZeckGame.Play (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s s
+ZeckGame.Play.combine : ∀ {L c : Nat} {s t u : ZeckGame.State},
+  ZeckGame.Combine s t →
+    ZeckGame.Play L c t u →
+      ZeckGame.Play
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) L
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) c
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        s u
+ZeckGame.Play.split : ∀ {L c : Nat} {s t u : ZeckGame.State},
+  ZeckGame.Split s t →
+    ZeckGame.Play L c t u →
+      ZeckGame.Play
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) L
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        c s u
+inductive ZeckGame.Wins : ZeckGame.State → Prop
+number of parameters: 0
+constructors:
+ZeckGame.Wins.intro : ∀ {s t : ZeckGame.State}, ZeckGame.Move s t → ZeckGame.Loses t → ZeckGame.Wins s
+inductive ZeckGame.Loses : ZeckGame.State → Prop
+number of parameters: 0
+constructors:
+ZeckGame.Loses.intro : ∀ {s : ZeckGame.State},
+  (∀ (t : ZeckGame.State), ZeckGame.Move s t → ZeckGame.Wins t) → ZeckGame.Loses s
+ZeckGame.no_infinite_play : Not
+  (@Exists.{1} (Nat → ZeckGame.State) fun (f : Nat → ZeckGame.State) =>
+    ∀ (k : Nat),
+      ZeckGame.Move (f k)
+        (f
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) k
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+ZeckGame.terminal_iff_eq_zeckState : ∀ (n : Nat) (t : ZeckGame.State)
+  (h : @Relation.ReflTransGen.{0} ZeckGame.State ZeckGame.Move (ZeckGame.start n) t),
+  Iff (ZeckGame.Terminal t) (@Eq.{1} ZeckGame.State t (ZeckGame.zeckState n))
+ZeckGame.play_combine_count : ∀ (L c n : Nat) (t : ZeckGame.State) (h : ZeckGame.Play L c (ZeckGame.start n) t)
+  (ht : ZeckGame.Terminal t),
+  @Eq.{1} Nat c
+    (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n (@List.length.{0} Nat (Nat.zeckendorf n)))
+ZeckGame.play_length_ge : ∀ (L c n : Nat) (t : ZeckGame.State) (h : ZeckGame.Play L c (ZeckGame.start n) t)
+  (ht : ZeckGame.Terminal t),
+  @LE.le.{0} Nat instLENat
+    (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n (@List.length.{0} Nat (Nat.zeckendorf n))) L
+ZeckGame.exists_shortest_play : ∀ (n : Nat),
+  @Exists.{1} ZeckGame.State fun (t : ZeckGame.State) =>
+    And
+      (ZeckGame.Play
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n (@List.length.{0} Nat (Nat.zeckendorf n)))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n (@List.length.{0} Nat (Nat.zeckendorf n)))
+        (ZeckGame.start n) t)
+      (ZeckGame.Terminal t)
+ZeckGame.player_two_wins : ∀ (n : Nat)
+  (hn : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) n),
+  ZeckGame.Loses (ZeckGame.start n)
+ZeckGame.player_one_wins_two : ZeckGame.Wins
+  (ZeckGame.start (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))

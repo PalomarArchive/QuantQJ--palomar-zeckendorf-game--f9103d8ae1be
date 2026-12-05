@@ -1,0 +1,9 @@
+source HarmonicCollapse.lean 323 lines -> HarmonicCollapse.lean | identical after undoing the port: True
+source CollapseLength.lean 95 lines -> CollapseLength.lean | identical after undoing the port: True
+source ZeckendorfGame.lean 531 lines -> ZeckendorfGame.lean | identical after undoing the port: True
+source ZeckendorfWinner.lean 376 lines -> ZeckendorfWinner.lean | identical after undoing the port: True
+ported files: 4 | source lines: 1325
+ported files that differ from source after undoing the port: []
+.lean files: 10 | without module header: [] | over 10,000 lines: [] | longest: 535 lines
+Challenge.lean: 164 lines, 8215 bytes
+keyword hits outside comments (`#print axioms` commands not counted): [('Challenge.lean', 'sorry')]

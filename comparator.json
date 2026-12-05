@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZeckGame.no_infinite_play",
+    "ZeckGame.terminal_iff_eq_zeckState",
+    "ZeckGame.play_combine_count",
+    "ZeckGame.play_length_ge",
+    "ZeckGame.exists_shortest_play",
+    "ZeckGame.player_two_wins",
+    "ZeckGame.player_one_wins_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,53 @@
+⚠ [9047/9055] Built Challenge (17s)
+warning: Challenge.lean:124:8: declaration uses `sorry`
+warning: Challenge.lean:130:8: declaration uses `sorry`
+warning: Challenge.lean:137:8: declaration uses `sorry`
+warning: Challenge.lean:143:8: declaration uses `sorry`
+warning: Challenge.lean:149:8: declaration uses `sorry`
+warning: Challenge.lean:157:8: declaration uses `sorry`
+warning: Challenge.lean:161:8: declaration uses `sorry`
+✔ [9048/9055] Built Statements (17s)
+ℹ [9049/9055] Built HarmonicCollapse (17s)
+info: HarmonicCollapse.lean:323:0: 'Constant.HarmonicCollapse.existsUnique_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicCollapse.lean:324:0: 'Constant.HarmonicCollapse.collapse_eq_zeckendorf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicCollapse.lean:325:0: 'Constant.HarmonicCollapse.existsUnique_phiCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HarmonicCollapse.lean:326:0: 'Constant.HarmonicCollapse.PhiCollapsed.eq_of_phiValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9050/9055] Built CollapseLength (5.1s)
+✔ [9051/9055] Built ZeckendorfGame (5.8s)
+✔ [9052/9055] Built ZeckendorfWinner (8.1s)
+✔ [9053/9055] Built Solution (9.2s)
+ℹ [9054/9055] Built Verify (5.4s)
+info: Verify.lean:144:0: 'Verify.moveValueEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:149:0: 'Verify.movePotentialLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:154:0: 'Verify.moveWellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:159:0: 'Verify.noInfinitePlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:164:0: 'Verify.existsTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:169:0: 'Verify.terminalEqZeckState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:174:0: 'Verify.terminalIffEqZeckState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:179:0: 'Verify.valueZeckState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:184:0: 'Verify.countZeckState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:189:0: 'Verify.playCombineCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:194:0: 'Verify.playLengthGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:199:0: 'Verify.existsShortestPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:204:0: 'Verify.winsOrLoses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:209:0: 'Verify.notWinsOfLoses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:214:0: 'Verify.moveStIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:219:0: 'Verify.losesStOfNineLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:224:0: 'Verify.losesStSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:229:0: 'Verify.playerTwoWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:234:0: 'Verify.playerOneWinsTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:248:0: 'Verify.solution_no_infinite_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:249:0: 'ZeckGame.no_infinite_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:254:0: 'Verify.solution_terminal_iff_eq_zeckState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:255:0: 'ZeckGame.terminal_iff_eq_zeckState' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:260:0: 'Verify.solution_play_combine_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:261:0: 'ZeckGame.play_combine_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:266:0: 'Verify.solution_play_length_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:267:0: 'ZeckGame.play_length_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:272:0: 'Verify.solution_exists_shortest_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:273:0: 'ZeckGame.exists_shortest_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:278:0: 'Verify.solution_player_two_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:279:0: 'ZeckGame.player_two_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:284:0: 'Verify.solution_player_one_wins_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:285:0: 'ZeckGame.player_one_wins_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9055 jobs).

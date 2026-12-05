@@ -1,0 +1,270 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Zeckendorf game: termination, the terminal state, game lengths, and the second player's win"
+  description: >-
+    The two-player Zeckendorf game of Baird-Smith, Epstein, Flint and Miller starts
+    from n copies of F_1 = 1 in a list of Fibonacci numbers (F_1 = 1, F_2 = 2,
+    F_{i+1} = F_i + F_{i-1}); a move combines F_{i-1}, F_i into F_{i+1} or two copies
+    of F_1 into F_2, or splits two equal terms (2 F_2 into F_1, F_3; 2 F_i into
+    F_{i-2}, F_{i+1}); the player who moves last wins. The formalization proves that
+    there is no infinite sequence of moves; that a state reached from the start has
+    no move if and only if it is the Zeckendorf decomposition of n; that every
+    complete game on n has exactly n - Z(n) combining moves and at least n - Z(n)
+    moves, where Z(n) is the number of terms of the Zeckendorf decomposition, and
+    that some game has exactly n - Z(n) moves; and that the second player has a
+    winning strategy for every n > 2, while the first player wins for n = 2.
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["91A46", "11B39"]
+
+sources:
+  - title: "The Zeckendorf Game"
+    authors:
+      - "Paul Baird-Smith"
+      - "Alyssa Epstein"
+      - "Kristen Flint"
+      - "Steven J. Miller"
+    id: "arXiv:1809.04881"
+    type: "paper"
+    location: "Definition 1.1, Theorems 1.2, 1.3 and 1.7"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      The source of the game and of the theorems: termination at the Zeckendorf
+      decomposition (Theorem 1.2), the shortest game of n - Z(n) moves (Theorem 1.3)
+      and the second player's winning strategy for n > 2 (Theorem 1.7). Also published
+      in Combinatorial and Additive Number Theory III, Springer, 2020, pp. 25-38,
+      doi:10.1007/978-3-030-31106-3_3. The Lean proof of termination uses a different
+      decreasing quantity from the one of Lemma 2.1 of that paper.
+  - title: "The Zeckendorf game in Lean: termination, game length, and the second player's win"
+    authors:
+      - "James Campbell Ross Stuart Kerr"
+    id: "https://doi.org/10.5281/zenodo.24875611"
+    type: "paper"
+    location: "Theorems 3, 4, 5 and 8"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The author's own note, dated December 5, 2026, deposited on Zenodo. It is not a refereed publication. It
+      describes this Lean development and gives the statements in the form used here.
+  - title: "Towards the Gaussianity of Random Zeckendorf Games"
+    authors:
+      - "Justin Cheigh"
+      - "Guilherme Zeus Dantas e Moura"
+      - "Ryan Jeong"
+      - "Jacob Lehmann Duke"
+      - "Wyatt Milgrim"
+      - "Steven J. Miller"
+      - "Prakod Ngamlamai"
+    id: "arXiv:2210.11038"
+    type: "paper"
+    location: "Theorem 1.3"
+    relationship: "background"
+    note: >-
+      According to the author's note, the count of combining moves (n - Z(n) in every
+      complete game) is stated there as Theorem 1.3. That paper was not consulted for
+      this metadata.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/zeckendorf-game-lean/tree/d2d4a896724b9b54caf6a0a77c1ed2aa484d82f7"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. The four proof modules of this
+      repository (HarmonicCollapse, CollapseLength, ZeckendorfGame, ZeckendorfWinner)
+      are the files of the same names of that repository at the commit linked, ported
+      to Lean's module system with no change to statements or proofs (PORTING.md).
+  - id: "https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Combinatorics/ImpartialGame/ZeckendorfGame.lean"
+    relationship: "independent"
+    note: >-
+      Google DeepMind, formal-papers (Lean 4). This file formalizes the same game on
+      finitely supported boards and proves termination
+      (zeckendorfDigraph_wellFounded_flip), the terminal configuration theorem
+      (zeckendorfDigraph_isSink_iff_eq_zeckendorfBoard,
+      zeckendorfDigraph_terminal_eq_zeckendorfBoard) and the theorem of Baird-Smith,
+      Epstein, Flint and Miller that the start position is a P-position if and only if
+      n is not 2 (zeckendorfDigraph_single_zero_isPPosition_iff). The file was first
+      committed there on 2026-12-04, before the first commit of the source repository
+      of this work (2026-12-05). The two developments are independent; their
+      statements have not been compared in Lean.
+  - id: "https://github.com/google-deepmind/formal-papers-2025/tree/bfaa4f13b7518d350b03f1062732c77e95c9d9bc/arxiv/2508.20222"
+    relationship: "independent"
+    note: >-
+      Google DeepMind, formal-papers-2025: Lean 4 formalization of The Ordered
+      Zeckendorf Game (Bortnovskyi, Lucas, Miller, Vranesko, Watson, White,
+      arXiv:2508.20222). Its module ClassicalGame.lean defines the classical game on
+      multisets and proves that its shortest game has n - Z(n) moves
+      (classical_shortest_game_length). Earlier than this work; not compared in Lean.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/36883427dda06ca3477b92055a5ee39b6b5485b3/MathlibExt/Combinatorics/AcceleratedZeckendorfGame.lean"
+    relationship: "independent"
+    note: >-
+      Meta, atlas-lean: Lean 4 formalization of the accelerated Zeckendorf game
+      (AcceleratedZeckendorfGame.lean and three further files), a variant in which a
+      move is applied with a multiplicity. Not compared in Lean.
+
+status:
+  scope: >-
+    Seven theorems about the game of arXiv:1809.04881, Definition 1.1. The upper
+    bounds for the length of the longest game and the results on random games of that
+    paper and its sequels are not addressed. The base-phi statements of the source
+    repository are in a separate repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "ZeckGame.no_infinite_play"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "ZeckGame.terminal_iff_eq_zeckState"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "ZeckGame.play_combine_count"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "ZeckGame.play_length_ge"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "ZeckGame.exists_shortest_play"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "ZeckGame.player_two_wins"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "ZeckGame.player_one_wins_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI
+    coding agents and compiled locally. The author's note states that the Lean
+    development and the note were prepared with the assistance of AI systems.
+
+fidelity:
+  divergences: >-
+    A state is a finitely supported function s from N to N, with s(i) the number of
+    copies of F_i, where F_i = Nat.fib (i + 1); index 0 is unused (no move creates or
+    removes a term of index 0 and the starting states have none), but states with
+    terms of index 0 exist in the type, and no_infinite_play is stated for all states.
+    The move rules are written with shifted indices: "F_i, F_{i+1} become F_{i+2} for
+    i >= 1" for rule (1), and "2 F_{i+2} become F_i, F_{i+3} for i >= 1" for rule (2c).
+    Termination is stated as the absence of an infinite sequence of moves; no bound on
+    the length of a game is stated. "Complete game on n" is a sequence of moves from
+    the start to a state with no move (Play L c (start n) t with Terminal t), where L
+    counts moves and c counts combining moves. Z(n) is (Nat.zeckendorf n).length with
+    Mathlib's Nat.zeckendorf, and n - Z(n) is natural-number subtraction (Z(n) <= n).
+    The Zeckendorf decomposition as a state, zeckState n, is defined from
+    Nat.zeckendorf n by shifting indices by one. "Has a winning strategy" is expressed
+    by the mutually inductive predicates Wins and Loses on states (the player to move
+    wins if some move leads to a state where the player to move loses; loses if every
+    move leads to a state where the player to move wins); player_two_wins is
+    Loses (start n) for n > 2 and player_one_wins_two is Wins (start 2). The cases
+    n = 0 and n = 1, where the start has no move, are not among the compared theorems.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The author's note is not refereed, and the Lean statements have not been reviewed
+    by a third party. Mechanical checks by the author's tools are recorded in
+    verification/: full build, axioms of the theorems, keyword search, check of the
+    port, and comparison of the elaborated Challenge and Solution statements.
+    Comparator was not run locally.
+
+alignment:
+  namespace: "ZeckGame"
+  statements:
+    - source: "arXiv:1809.04881, Theorem 1.2 (termination); doi:10.5281/zenodo.24875611, Theorem 3(c)"
+      lean: "ZeckGame.no_infinite_play"
+      module: "Solution"
+      status: "proved"
+      note: "No infinite sequence of moves, from any state."
+    - source: "arXiv:1809.04881, Theorem 1.2 (terminal state); doi:10.5281/zenodo.24875611, Theorem 4"
+      lean: "ZeckGame.terminal_iff_eq_zeckState"
+      module: "Solution"
+      status: "proved"
+      note: "For states reached from n copies of F_1."
+    - source: "doi:10.5281/zenodo.24875611, Theorem 5(a)"
+      lean: "ZeckGame.play_combine_count"
+      module: "Solution"
+      status: "proved"
+      note: "Exactly n - Z(n) combining moves in every complete game."
+    - source: "arXiv:1809.04881, Theorem 1.3; doi:10.5281/zenodo.24875611, Theorem 5(b)"
+      lean: "ZeckGame.play_length_ge"
+      module: "Solution"
+      status: "proved"
+      note: "Lower bound n - Z(n) for the number of moves."
+    - source: "arXiv:1809.04881, Theorem 1.3; doi:10.5281/zenodo.24875611, Theorem 5(c)"
+      lean: "ZeckGame.exists_shortest_play"
+      module: "Solution"
+      status: "proved"
+      note: "A complete game with exactly n - Z(n) moves, all combining."
+    - source: "arXiv:1809.04881, Theorem 1.7; doi:10.5281/zenodo.24875611, Theorem 8"
+      lean: "ZeckGame.player_two_wins"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as Loses (start n) for n > 2; see fidelity.divergences."
+    - source: "doi:10.5281/zenodo.24875611, Theorem 8"
+      lean: "ZeckGame.player_one_wins_two"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as Wins (start 2)."
+
+acknowledgements: "Mathlib, in particular Nat.zeckendorf (Mathlib/Data/Nat/Fib/Zeckendorf.lean); P. Baird-Smith, A. Epstein, K. Flint and S. J. Miller for the game and its theorems."
